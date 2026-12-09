@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="minimalism">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VERSA — Living Design Language Studio</title>
+  <meta name="description" content="A living, breathing, animated one-page landing site that morphs across 31 distinct design languages in real time." />
+
+  <!-- Google Fonts covering all 31 design languages -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=Audiowide&family=Caveat:wght@500;700&family=Cinzel:wght@500;700;900&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Orbitron:wght@500;700;900&family=Outfit:wght@400;600;800&family=Permanent+Marker&family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Press+Start+2P&family=Rubik+Spray+Paint&family=Share+Tech+Mono&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@400;500;700&family=Syne:wght@600;700;800&family=UnifrakturMaguntia&family=VT323&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./themes.css" />
+  <link rel="stylesheet" href="./cinema.css" />
+</head>
+<body>
+  <!-- Living ambient background layer -->
+  <div class="ambient-layer" aria-hidden="true">
+    <div class="ambient-breath"></div>
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-orb orb-3"></div>
+    <div class="ambient-grid"></div>
+    <div class="ambient-scanlines"></div>
+    <div class="ambient-grain"></div>
+  </div>
+
+  <!-- Sticky Top Bar: Brand + Nav + Design Language Morph Controls -->
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <a href="#hero" class="brand" data-flip="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="24" height="24" fill="none">
+            <rect x="3" y="3" width="12" height="12" rx="3" fill="currentColor" opacity="0.9"/>
+            <circle cx="23" cy="9" r="6" stroke="currentColor" stroke-width="2.5"/>
+            <path d="M4 27L15 17L28 27H4Z" fill="currentColor" opacity="0.65"/>
+          </svg>
+        </span>
+        <span class="brand-name">VERSA</span>
+        <span class="brand-tag">OS 4.2</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation" data-flip="nav">
+        <a href="#features">Features</a>
+        <a href="#playground">Components</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <!-- Design Language Switcher Controls -->
+      <div class="morph-controls" role="region" aria-label="Design Language Switcher">
+        <button type="button" class="ctrl-btn" id="btn-prev" title="Previous design language (Left Arrow)" aria-label="Previous design language">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+          <span class="ctrl-label">Prev</span>
+        </button>
+
+        <div class="dropdown-wrap">
+          <label for="theme-select" class="sr-only">Select Design Language</label>
+          <select id="theme-select" class="theme-select" aria-label="Design Language">
+            <!-- Populated by app.js -->
+          </select>
+        </div>
+
+        <div class="dropdown-wrap dropdown-wrap-color">
+          <label for="color-select" class="sr-only">Select Coloring Style</label>
+          <select id="color-select" class="theme-select color-select" aria-label="Coloring Style">
+            <!-- Populated by app.js -->
+          </select>
+        </div>
+
+        <button type="button" class="ctrl-btn" id="btn-next" title="Next design language (Right Arrow)" aria-label="Next design language">
+          <span class="ctrl-label">Next</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+
+        <button type="button" class="ctrl-btn ctrl-random" id="btn-random" title="Random design language (R)" aria-label="Random design language">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/>
+            <polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/>
+            <line x1="4" y1="4" x2="9" y2="9"/>
+          </svg>
+          <span class="ctrl-label">Random</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Live Morph Telemetry Strip -->
+    <div class="morph-telemetry" id="morph-telemetry" aria-live="polite">
+      <div class="telemetry-left">
+        <span class="telemetry-item">
+          <span class="telemetry-dot"></span>
+          <strong id="meta-name">Minimalism</strong>
+          <span class="telemetry-count" id="meta-index">01 / 31</span>
+        </span>
+        <span class="telemetry-sep">•</span>
+        <span class="telemetry-item">Font: <code id="meta-font">Inter</code></span>
+        <span class="telemetry-sep">•</span>
+        <span class="telemetry-item">Layout: <code id="meta-layout">Centered Airy</code></span>
+        <span class="telemetry-sep">•</span>
+        <span class="telemetry-item">Effect: <code id="meta-effect">Whisper Hairline</code></span>
+      </div>
+
+      <button type="button" class="btn-modernize" id="btn-modernize" aria-pressed="false" title="Toggle Cinematic Short-Film Mode">
+        <svg class="wand-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M15 4V2"/><path d="M15 16v-2"/><path d="M8 9h2"/><path d="M20 9h2"/>
+          <path d="M17.8 11.8L19 13"/><path d="M15 9h0"/><path d="M17.8 6.2L19 5"/>
+          <path d="M3 21l9-9"/><path d="M12.2 6.2L11 5"/>
+        </svg>
+        <span id="modernize-label">Modernize</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="page-shell" id="page-shell">
+    <!-- HERO SECTION -->
+    <section class="section hero-section" id="hero">
+      <div class="hero-layout" data-flip-container="hero">
+        <div class="hero-copy" data-flip="hero-copy">
+          <div class="eyebrow-pill" data-flip="eyebrow">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span id="hero-badge-text">v4.2 Now Live — Adaptive Spatial Engine</span>
+          </div>
+
+          <h1 class="hero-title" data-flip="hero-title">
+            Build digital products that <span class="accent-text">breathe</span> &amp; evolve.
+          </h1>
+
+          <p class="hero-subtitle" data-flip="hero-subtitle">
+            Versa is a unified creative workspace for teams who ship fast without sacrificing craft.
+            Watch every card, typeface, shadow, and grid coordinate morph across 31 iconic design languages.
+          </p>
+
+          <div class="hero-actions" data-flip="hero-actions">
+            <a href="#playground" class="btn btn-primary">
+              <span>Explore Live Components</span>
+              <span class="btn-arrow" aria-hidden="true">→</span>
+            </a>
+            <button type="button" class="btn btn-secondary" id="btn-demo-toast">
+              <span>Trigger Notification</span>
+            </button>
+          </div>
+
+          <div class="hero-stats" data-flip="hero-stats">
+            <div class="stat-box">
+              <span class="stat-value" data-count="31">31</span>
+              <span class="stat-label">Design Languages</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-value">60fps</span>
+              <span class="stat-label">FLIP Morphing</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-value">0kb</span>
+              <span class="stat-label">Build Overhead</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Living Interactive Hero Widget -->
+        <div class="hero-visual" data-flip="hero-visual">
+          <div class="widget-card" id="hero-widget">
+            <div class="widget-header">
+              <div class="widget-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="widget-title">Aesthetic Telemetry</span>
+              <span class="widget-badge" id="widget-status">ACTIVE</span>
+            </div>
+
+            <div class="widget-body">
+              <div class="metric-row">
+                <div>
+                  <div class="metric-label">Render Velocity</div>
+                  <div class="metric-number" id="live-velocity">98.4%</div>
+                </div>
+                <div class="spark-bars" aria-hidden="true">
+                  <span style="--h:42%"></span>
+                  <span style="--h:68%"></span>
+                  <span style="--h:54%"></span>
+                  <span style="--h:88%"></span>
+                  <span style="--h:74%"></span>
+                  <span style="--h:96%"></span>
+                  <span style="--h:82%"></span>
+                </div>
+              </div>
+
+              <div class="mini-progress-group">
+                <div class="progress-head">
+                  <span>Typography Harmony</span>
+                  <span id="harmony-pct">92%</span>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill" id="harmony-bar" style="width: 92%"></div>
+                </div>
+              </div>
+
+              <div class="widget-chips">
+                <span class="chip active">Spatial Grid</span>
+                <span class="chip">Motion Curve</span>
+                <span class="chip">Surface FX</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOCIAL PROOF STRIP -->
+    <section class="section logos-section" aria-label="Trusted teams">
+      <div class="logos-inner" data-flip="logos">
+        <span class="logos-label">Trusted by forward-thinking studios</span>
+        <div class="logos-track">
+          <span class="logo-item">MONOLITH</span>
+          <span class="logo-item">KINETICA</span>
+          <span class="logo-item">ATELIER 09</span>
+          <span class="logo-item">SYNTHLAB</span>
+          <span class="logo-item">VERDANT</span>
+          <span class="logo-item">OBSIDIAN</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES SECTION (Layout morphs dramatically per design language) -->
+    <section class="section features-section" id="features">
+      <div class="features-pin-wrap">
+      <div class="section-header" data-flip="features-header">
+        <span class="section-kicker">Core Architecture</span>
+        <h2 class="section-title">Designed to adapt to every medium.</h2>
+        <p class="section-desc">
+          Notice how these six capability cards physically relocate, resize, and restyle as you switch aesthetics.
+        </p>
+      </div>
+
+      <div class="features-grid" data-flip-container="features">
+        <article class="feature-card feat-1" data-flip="feat-1">
+          <div class="card-icon" aria-hidden="true">◈</div>
+          <h3>Fluid Spatial Grids</h3>
+          <p>Layouts reflow between Swiss columns, asymmetric Bento boxes, editorial spreads, and brutalist stacks.</p>
+          <span class="card-meta">01 / LAYOUT</span>
+        </article>
+
+        <article class="feature-card feat-2" data-flip="feat-2">
+          <div class="card-icon" aria-hidden="true">Aa</div>
+          <h3>Expressive Typography</h3>
+          <p>Paired display and body typefaces transition from crisp grotesques to blackletter, pixel, and luxury serif.</p>
+          <span class="card-meta">02 / TYPE</span>
+        </article>
+
+        <article class="feature-card feat-3" data-flip="feat-3">
+          <div class="card-icon" aria-hidden="true">◐</div>
+          <h3>Tactile Surface Physics</h3>
+          <p>Soft clay pillows, frosted glass, harsh offset shadows, and embossed neomorphic surfaces on demand.</p>
+          <span class="card-meta">03 / SURFACE</span>
+        </article>
+
+        <article class="feature-card feat-4" data-flip="feat-4">
+          <div class="card-icon" aria-hidden="true">✦</div>
+          <h3>Living Ambient Motion</h3>
+          <p>Subtle breathing gradients, CRT scanlines, paper grain, and floating orbs bring static pages to life.</p>
+          <span class="card-meta">04 / MOTION</span>
+        </article>
+
+        <article class="feature-card feat-5" data-flip="feat-5">
+          <div class="card-icon" aria-hidden="true">⌘</div>
+          <h3>Zero-Build Portability</h3>
+          <p>Pure standards-based HTML, CSS custom properties, and vanilla FLIP animation ready for GitHub Pages.</p>
+          <span class="card-meta">05 / STACK</span>
+        </article>
+
+        <article class="feature-card feat-6" data-flip="feat-6">
+          <div class="card-icon" aria-hidden="true">⚡</div>
+          <h3>Instant Token Morphing</h3>
+          <p>Every button, input, tab, and badge inherits the active design language with synchronized transitions.</p>
+          <span class="card-meta">06 / TOKENS</span>
+        </article>
+      </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE UI COMPONENT PLAYGROUND -->
+    <section class="section playground-section" id="playground">
+      <!-- Cinematic Count-Up Specs (Revealed in Modernize Mode) -->
+      <div class="cinema-specs" id="cinema-specs" aria-label="Technical Specifications">
+        <div class="cinema-spec-item">
+          <span class="spec-num" data-count-target="31" data-suffix="">0</span>
+          <span class="spec-caption">Design Languages</span>
+        </div>
+        <div class="cinema-spec-item">
+          <span class="spec-num" data-count-target="124" data-suffix="">0</span>
+          <span class="spec-caption">Curated Palettes</span>
+        </div>
+        <div class="cinema-spec-item">
+          <span class="spec-num" data-count-target="60" data-suffix="fps">0</span>
+          <span class="spec-caption">Spatial FLIP Motion</span>
+        </div>
+        <div class="cinema-spec-item">
+          <span class="spec-num" data-count-target="100" data-suffix="%">0</span>
+          <span class="spec-caption">Zero-Build Static</span>
+        </div>
+      </div>
+      <div class="section-header" data-flip="playground-header">
+        <span class="section-kicker">Component Lab</span>
+        <h2 class="section-title">Typical UI elements, endlessly reimagined.</h2>
+        <p class="section-desc">
+          Interact with tabs, toggles, sliders, inputs, and badges to feel how each aesthetic handles real controls.
+        </p>
+      </div>
+
+      <div class="playground-grid">
+        <!-- Panel A: Interactive Tabs & Form Controls -->
+        <div class="pg-card pg-controls" data-flip="pg-1">
+          <div class="tabs-bar" role="tablist" aria-label="Component modes">
+            <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="controls">Controls</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="form">Quick Form</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="badges">Status Tags</button>
+          </div>
+
+          <div class="tab-panel active" id="tab-controls">
+            <div class="control-row">
+              <div>
+                <div class="control-title">Ambient Breathing</div>
+                <div class="control-sub">Toggle living background motion</div>
+              </div>
+              <button type="button" class="switch-btn on" id="toggle-ambient" role="switch" aria-checked="true" aria-label="Toggle ambient breathing">
+                <span class="switch-thumb"></span>
+              </button>
+            </div>
+
+            <div class="control-row">
+              <div>
+                <div class="control-title">Morph Speed</div>
+                <div class="control-sub">Adjust FLIP transition duration: <strong id="speed-readout">750ms</strong></div>
+              </div>
+            </div>
+            <input type="range" class="ui-slider" id="morph-speed" min="300" max="1400" step="50" value="750" aria-label="Morph Speed" />
+
+            <div class="control-row">
+              <div>
+                <div class="control-title">System Readiness</div>
+                <div class="control-sub">Interactive progress state</div>
+              </div>
+              <button type="button" class="btn btn-sm btn-secondary" id="btn-boost">Boost +10%</button>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="lab-progress" style="width: 65%"></div>
+            </div>
+          </div>
+
+          <div class="tab-panel" id="tab-form">
+            <form class="sample-form" id="sample-form">
+              <label class="field-label" for="demo-email">Workspace Email</label>
+              <div class="input-group">
+                <input type="email" id="demo-email" class="ui-input" placeholder="alex@versa.studio" required />
+                <button type="submit" class="btn btn-primary btn-sm">Invite</button>
+              </div>
+              <label class="field-label" for="demo-role">Team Role</label>
+              <select id="demo-role" class="ui-input">
+                <option>Design Technologist</option>
+                <option>Creative Director</option>
+                <option>Frontend Architect</option>
+              </select>
+            </form>
+          </div>
+
+          <div class="tab-panel" id="tab-badges">
+            <div class="badges-cloud">
+              <span class="ui-badge badge-accent">● Live Sync</span>
+              <span class="ui-badge">v4.2 Stable</span>
+              <span class="ui-badge badge-outline">GitHub Pages Ready</span>
+              <span class="ui-badge">31 Themes</span>
+              <span class="ui-badge badge-accent">FLIP Engine</span>
+              <span class="ui-badge badge-outline">Accessible</span>
+            </div>
+            <p class="badges-note">
+              Every pill, border radius, and elevation shifts dynamically with the selected design language.
+            </p>
+          </div>
+        </div>
+
+        <!-- Panel B: Living Aesthetic Breakdown Card -->
+        <div class="pg-card pg-inspector" data-flip="pg-2">
+          <div class="inspector-head">
+            <span class="inspector-kicker">Active Language DNA</span>
+            <h3 id="dna-title">Minimalism</h3>
+          </div>
+          <p class="dna-desc" id="dna-desc">
+            Generous negative space, hairline dividers, quiet monochrome restraint, and effortless typographic clarity.
+          </p>
+          <dl class="dna-specs">
+            <div class="dna-row">
+              <dt>Display Font</dt>
+              <dd id="dna-display-font">Inter</dd>
+            </div>
+            <div class="dna-row">
+              <dt>Spatial Layout</dt>
+              <dd id="dna-layout-mode">Centered Airy Grid</dd>
+            </div>
+            <div class="dna-row">
+              <dt>Surface Effect</dt>
+              <dd id="dna-surface-fx">Whisper Hairlines</dd>
+            </div>
+            <div class="dna-row">
+              <dt>Signature Hue</dt>
+              <dd class="swatch-cell">
+                <span class="swatch-dot" id="dna-swatch"></span>
+                <span id="dna-palette">Monochrome Slate</span>
+              </dd>
+            </div>
+          </dl>
+          <div class="dna-actions">
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-prev-inline">← Prev Style</button>
+            <button type="button" class="btn btn-primary btn-sm" id="btn-next-inline">Next Style →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING SECTION -->
+    <section class="section pricing-section" id="pricing">
+      <div class="pricing-pin-wrap">
+      <div class="section-header" data-flip="pricing-header">
+        <span class="section-kicker">Flexible Plans</span>
+        <h2 class="section-title">Simple pricing that scales with your craft.</h2>
+        <div class="billing-toggle">
+          <span class="bill-label active" id="lbl-monthly">Monthly</span>
+          <button type="button" class="switch-btn" id="toggle-billing" role="switch" aria-checked="false" aria-label="Toggle annual billing">
+            <span class="switch-thumb"></span>
+          </button>
+          <span class="bill-label" id="lbl-annual">Annual <em class="save-tag">Save 20%</em></span>
+        </div>
+      </div>
+
+      <div class="pricing-grid">
+        <article class="price-card" data-flip="price-1">
+          <div class="price-tier">Starter</div>
+          <div class="price-amount"><span class="currency">$</span><span class="val" data-monthly="0" data-annual="0">0</span><span class="period">/mo</span></div>
+          <p class="price-desc">For solo explorers testing ideas and publishing static prototypes.</p>
+          <ul class="price-list">
+            <li>Up to 3 active projects</li>
+            <li>Core typography &amp; grid tokens</li>
+            <li>Community showcase access</li>
+          </ul>
+          <a href="#hero" class="btn btn-secondary btn-block">Start Free</a>
+        </article>
+
+        <article class="price-card featured" data-flip="price-2">
+          <div class="popular-pill">Most Popular</div>
+          <div class="price-tier">Studio Pro</div>
+          <div class="price-amount"><span class="currency">$</span><span class="val" data-monthly="24" data-annual="19">24</span><span class="period">/mo</span></div>
+          <p class="price-desc">For designers and engineers shipping expressive, animated web experiences.</p>
+          <ul class="price-list">
+            <li>Unlimited projects &amp; exports</li>
+            <li>All 31 living design languages</li>
+            <li>Custom FLIP motion curves</li>
+            <li>Priority team collaboration</li>
+          </ul>
+          <a href="#hero" class="btn btn-primary btn-block">Launch Studio</a>
+        </article>
+
+        <article class="price-card" data-flip="price-3">
+          <div class="price-tier">Enterprise</div>
+          <div class="price-amount"><span class="currency">$</span><span class="val" data-monthly="79" data-annual="64">79</span><span class="period">/mo</span></div>
+          <p class="price-desc">For multi-brand organizations requiring governance and shared token pipelines.</p>
+          <ul class="price-list">
+            <li>Dedicated design system SSO</li>
+            <li>Multi-theme CI/CD sync</li>
+            <li>24/7 SLA &amp; architecture review</li>
+          </ul>
+          <a href="#hero" class="btn btn-secondary btn-block">Contact Sales</a>
+        </article>
+      </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS SECTION -->
+    <section class="section testimonials-section" aria-label="Testimonials">
+      <div class="testimonials-grid">
+        <blockquote class="quote-card" data-flip="quote-1">
+          <p>“Switching from Swiss Design to Frutiger Aero in a single click—and watching the entire grid physically glide into place—feels like magic.”</p>
+          <footer>
+            <span class="avatar" aria-hidden="true">EK</span>
+            <div>
+              <strong>Elena Kurosawa</strong>
+              <span>Principal Designer, Atelier 09</span>
+            </div>
+          </footer>
+        </blockquote>
+
+        <blockquote class="quote-card" data-flip="quote-2">
+          <p>“Finally a living design-system showcase that proves typography, layout, and motion are inseparable.”</p>
+          <footer>
+            <span class="avatar" aria-hidden="true">MR</span>
+            <div>
+              <strong>Marcus Vance</strong>
+              <span>Creative Technologist, Kinetica</span>
+            </div>
+          </footer>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section class="section faq-section" id="faq">
+      <div class="section-header" data-flip="faq-header">
+        <span class="section-kicker">Questions</span>
+        <h2 class="section-title">Frequently asked details.</h2>
+      </div>
+
+      <div class="faq-list" data-flip="faq-list">
+        <div class="faq-item open">
+          <button type="button" class="faq-trigger" aria-expanded="true">
+            <span>How does the layout morphing animation work?</span>
+            <span class="faq-plus" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-body">
+            <p>Each aesthetic changes CSS Grid areas, flex ordering, alignment, fonts, shadows, and surface effects. Before switching, a lightweight FLIP (First, Last, Invert, Play) engine records every element's coordinates and smoothly interpolates them to their new home.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-trigger" aria-expanded="false">
+            <span>Can I host this directly on GitHub Pages?</span>
+            <span class="faq-plus" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-body">
+            <p>Yes! There is no bundler, Node.js build step, or server requirement. Every asset uses relative paths (`./styles.css`, `./themes.css`, `./app.js`), so pushing to a GitHub repository with Pages enabled works immediately.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-trigger" aria-expanded="false">
+            <span>Are there keyboard shortcuts for browsing styles?</span>
+            <span class="faq-plus" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-body">
+            <p>Use the Left and Right arrow keys to step through all 31 design languages, or press <code>R</code> to jump to a random aesthetic at any time.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer" data-flip="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="brand-name">VERSA</span>
+        <p>A living multi-aesthetic landing page experiment. Built with pure HTML, CSS &amp; FLIP motion.</p>
+      </div>
+      <div class="footer-links">
+        <div>
+          <h4>Explore</h4>
+          <a href="#features">Features</a>
+          <a href="#playground">Component Lab</a>
+          <a href="#pricing">Pricing</a>
+        </div>
+        <div>
+          <h4>Controls</h4>
+          <button type="button" class="link-btn" id="footer-random">Randomize Aesthetic</button>
+          <button type="button" class="link-btn" id="footer-top">Back to Top ↑</button>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 VERSA Studio. Static &amp; GitHub Pages Ready.</span>
+      <span id="footer-theme-badge">Active: Minimalism</span>
+    </div>
+  </footer>
+
+  <!-- Cinema Letterbox & Typed Subtitle HUD (Active in Modernize Mode) -->
+  <div class="cinema-hud" id="cinema-hud" aria-hidden="true">
+    <div class="cinema-letterbox cinema-letterbox-top">
+      <span class="cinema-reel-tag" id="cinema-act">ACT I — PROLOGUE</span>
+      <span class="cinema-era-tag" id="cinema-era">1960S REDUCTION</span>
+    </div>
+    <div class="cinema-letterbox cinema-letterbox-bottom">
+      <p class="cinema-subtitle" id="cinema-subtitle"></p>
+      <div class="cinema-progress-track">
+        <div class="cinema-progress-bar" id="cinema-progress-bar"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Live Toast Notification -->
+  <div class="toast-container" aria-live="polite" aria-atomic="true">
+    <div class="ui-toast" id="ui-toast" role="status">
+      <span class="toast-icon" aria-hidden="true">✦</span>
+      <span class="toast-msg" id="toast-msg">Morphed to Minimalism</span>
+    </div>
+  </div>
+
+  <script src="./palettes.js"></script>
+  <script src="./app.js"></script>
+  <script src="./cinema.js"></script>
+</body>
+</html>

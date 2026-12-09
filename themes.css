@@ -1,0 +1,758 @@
+/* ==========================================================================
+   VERSA — 31 Distinct Design Language Themes + Spatial Layout Morphing
+   ========================================================================== */
+
+/* 1. MINIMALISM (Default — Airy, quiet monochrome, generous space) */
+[data-theme="minimalism"] {
+  --bg: #fafafa;
+  --surface: #ffffff;
+  --surface-2: #f4f4f5;
+  --text: #111111;
+  --text-muted: #64646e;
+  --accent: #111111;
+  --accent-contrast: #ffffff;
+  --border-color: rgba(17, 17, 17, 0.1);
+  --radius: 10px;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --orb-opacity: 0.15;
+}
+
+/* 2. MAXIMALISM (Vibrant, dense, multi-color, bold & expressive) */
+[data-theme="maximalism"] {
+  --bg: #2a0845;
+  --surface: #3d0f63;
+  --surface-2: #571887;
+  --text: #fff7d6;
+  --text-muted: #f5b8ff;
+  --accent: #ff2e93;
+  --accent-contrast: #ffffff;
+  --border-color: #ffcf33;
+  --border-width: 3px;
+  --radius: 22px;
+  --shadow: 0 10px 0 #ffcf33, 0 18px 35px rgba(0, 0, 0, 0.45);
+  --shadow-hover: 0 14px 0 #00f5d4, 0 22px 40px rgba(0, 0, 0, 0.55);
+  --font-display: "Syne", sans-serif;
+  --font-body: "Plus Jakarta Sans", sans-serif;
+  --topbar-bg: rgba(42, 8, 69, 0.88);
+  --orb-1-color: rgba(255, 46, 147, 0.45);
+  --orb-2-color: rgba(0, 245, 212, 0.35);
+  --orb-3-color: rgba(255, 207, 51, 0.35);
+  --orb-opacity: 0.75;
+}
+[data-theme="maximalism"] .features-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+[data-theme="maximalism"] .feat-1 { grid-column: span 2; background: linear-gradient(135deg, #6411ad, #ff2e93); }
+[data-theme="maximalism"] .feat-4 { grid-column: span 2; background: linear-gradient(135deg, #1b4332, #00b4d8); }
+[data-theme="maximalism"] .feat-6 { grid-column: span 2; }
+[data-theme="maximalism"] .hero-visual { order: -1; }
+
+/* 3. SWISS DESIGN (International Typographic Style: asymmetric grid, Helvetica/Inter, red accent, sharp) */
+[data-theme="swiss-design"] {
+  --bg: #f4f2ed;
+  --surface: #ffffff;
+  --surface-2: #eae7e0;
+  --text: #121212;
+  --text-muted: #4a4a4a;
+  --accent: #e1251b;
+  --accent-contrast: #ffffff;
+  --border-color: #121212;
+  --border-width: 2px;
+  --radius: 0px;
+  --radius-sm: 0px;
+  --radius-pill: 0px;
+  --shadow: none;
+  --shadow-hover: 6px 6px 0 #e1251b;
+  --font-display: "Inter", "Helvetica Neue", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --letter-spacing-display: -0.045em;
+  --grid-opacity: 0.45;
+  --grid-color: rgba(18, 18, 18, 0.08);
+  --grid-size: 48px;
+  --orb-opacity: 0;
+  --topbar-bg: rgba(244, 242, 237, 0.94);
+}
+[data-theme="swiss-design"] .hero-layout { grid-template-columns: 1.4fr 0.6fr; align-items: start; }
+[data-theme="swiss-design"] .features-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; }
+[data-theme="swiss-design"] .feature-card { margin: -1px; }
+[data-theme="swiss-design"] .feat-1 { grid-column: span 2; }
+[data-theme="swiss-design"] .feat-5 { grid-column: span 2; }
+[data-theme="swiss-design"] .price-card.featured { order: -1; }
+
+/* 4. BRUTALISM (Raw, unpolished, high-contrast black/white/yellow, monospace, zero radius) */
+[data-theme="brutalism"] {
+  --bg: #e8e8e4;
+  --surface: #ffffff;
+  --surface-2: #d6d6d0;
+  --text: #000000;
+  --text-muted: #222222;
+  --accent: #0000ff;
+  --accent-contrast: #ffffff;
+  --border-color: #000000;
+  --border-width: 3px;
+  --radius: 0px;
+  --radius-sm: 0px;
+  --radius-pill: 0px;
+  --shadow: 0 0 0 #000;
+  --shadow-hover: 8px 8px 0 #000;
+  --font-display: "JetBrains Mono", monospace;
+  --font-body: "JetBrains Mono", monospace;
+  --text-transform-display: uppercase;
+  --orb-opacity: 0;
+  --topbar-bg: #ffff00;
+}
+[data-theme="brutalism"] .hero-layout { grid-template-columns: 1fr; gap: 1.5rem; }
+[data-theme="brutalism"] .features-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+[data-theme="brutalism"] .feat-2 { order: -1; }
+[data-theme="brutalism"] .pg-inspector { order: -1; }
+
+/* 5. SURREALISM (Dreamlike twilight, floating warped radii, poetic serif, unexpected order) */
+[data-theme="surrealism"] {
+  --bg: #17152b;
+  --surface: rgba(34, 30, 62, 0.82);
+  --surface-2: rgba(52, 46, 94, 0.72);
+  --text: #f3ead8;
+  --text-muted: #c2b8d8;
+  --accent: #f4a261;
+  --accent-contrast: #17152b;
+  --border-color: rgba(244, 162, 97, 0.45);
+  --border-width: 1.5px;
+  --radius: 36px 8px 36px 8px;
+  --radius-sm: 18px 4px 18px 4px;
+  --shadow: 0 20px 50px rgba(8, 6, 20, 0.6);
+  --backdrop-blur: 10px;
+  --font-display: "Cormorant Garamond", serif;
+  --font-body: "DM Sans", sans-serif;
+  --topbar-bg: rgba(23, 21, 43, 0.85);
+  --orb-1-color: rgba(244, 162, 97, 0.35);
+  --orb-2-color: rgba(155, 93, 229, 0.4);
+  --orb-3-color: rgba(42, 157, 143, 0.35);
+  --orb-opacity: 0.8;
+}
+[data-theme="surrealism"] .hero-visual { order: -1; }
+[data-theme="surrealism"] .feat-3 { order: -2; border-radius: 8px 42px 8px 42px; }
+[data-theme="surrealism"] .feat-5 { order: -1; }
+[data-theme="surrealism"] .section-header { text-align: right; margin-left: auto; }
+
+/* 6. DIETER RAMS BRAUN (Functional industrial precision, warm stone, matte black, signal orange) */
+[data-theme="dieter-rams-braun"] {
+  --bg: #e6e4de;
+  --surface: #f2f0eb;
+  --surface-2: #dad7cf;
+  --text: #1c1c1a;
+  --text-muted: #5a5955;
+  --accent: #e05a2b;
+  --accent-contrast: #ffffff;
+  --border-color: rgba(28, 28, 26, 0.22);
+  --border-width: 1px;
+  --radius: 6px;
+  --radius-sm: 4px;
+  --shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 2px 6px rgba(0, 0, 0, 0.08);
+  --font-display: "Space Grotesk", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --topbar-bg: rgba(230, 228, 222, 0.92);
+  --orb-opacity: 0;
+  --grid-opacity: 0.25;
+  --grid-size: 24px;
+}
+[data-theme="dieter-rams-braun"] .hero-layout { grid-template-columns: 1fr 1fr; }
+[data-theme="dieter-rams-braun"] .features-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+/* 7. NEO-BRUTALISM (Thick 3px black outlines, hard offset shadows, candy/lime/violet pops) */
+[data-theme="neo-brutalism"] {
+  --bg: #fff6e5;
+  --surface: #ffffff;
+  --surface-2: #ffe566;
+  --text: #111111;
+  --text-muted: #333333;
+  --accent: #ff5c8a;
+  --accent-contrast: #111111;
+  --border-color: #111111;
+  --border-width: 3px;
+  --radius: 10px;
+  --radius-sm: 8px;
+  --shadow: 6px 6px 0px #111111;
+  --shadow-hover: 9px 9px 0px #111111;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-body: "Plus Jakarta Sans", sans-serif;
+  --topbar-bg: #a3f7bf;
+  --orb-opacity: 0;
+}
+[data-theme="neo-brutalism"] .feat-1 { background: #a3f7bf; }
+[data-theme="neo-brutalism"] .feat-2 { background: #ffd166; }
+[data-theme="neo-brutalism"] .feat-3 { background: #cdb4db; }
+[data-theme="neo-brutalism"] .feat-4 { background: #9bf6ff; }
+[data-theme="neo-brutalism"] .feat-5 { background: #ffadad; }
+[data-theme="neo-brutalism"] .feat-6 { background: #fdffb6; }
+[data-theme="neo-brutalism"] .price-card.featured { background: #ffd166; order: -1; }
+
+/* 8. NEO-CLASSICAL (Marble ivory, bronze gold, Cinzel capitals, symmetrical grandeur) */
+[data-theme="neo-classical"] {
+  --bg: #f6f3ec;
+  --surface: #fcfaf5;
+  --surface-2: #ede7da;
+  --text: #1f1d1a;
+  --text-muted: #625b4f;
+  --accent: #8c6d3f;
+  --accent-contrast: #ffffff;
+  --border-color: rgba(140, 109, 63, 0.35);
+  --border-width: 1px;
+  --radius: 2px;
+  --radius-sm: 2px;
+  --shadow: 0 8px 24px rgba(58, 46, 28, 0.07);
+  --font-display: "Cinzel", serif;
+  --font-body: "Cormorant Garamond", serif;
+  --letter-spacing-display: 0.04em;
+  --topbar-bg: rgba(246, 243, 236, 0.94);
+  --orb-opacity: 0.12;
+}
+[data-theme="neo-classical"] .hero-layout { grid-template-columns: 1fr; text-align: center; }
+[data-theme="neo-classical"] .hero-actions,
+[data-theme="neo-classical"] .hero-stats { justify-content: center; }
+[data-theme="neo-classical"] .hero-subtitle { margin-inline: auto; }
+[data-theme="neo-classical"] .section-header { text-align: center; margin-inline: auto; }
+
+/* 9. NEOMORPHISM (Soft UI extruded clay-slate, dual light/dark shadows, no borders) */
+[data-theme="neomorphism"] {
+  --bg: #e0e5ec;
+  --surface: #e0e5ec;
+  --surface-2: #d6dce5;
+  --text: #2d3748;
+  --text-muted: #637083;
+  --accent: #5a67d8;
+  --accent-contrast: #ffffff;
+  --border-color: transparent;
+  --border-width: 0px;
+  --radius: 22px;
+  --radius-sm: 14px;
+  --shadow: 9px 9px 18px #bec3c9, -9px -9px 18px #ffffff;
+  --shadow-hover: inset 6px 6px 12px #bec3c9, inset -6px -6px 12px #ffffff;
+  --font-display: "Plus Jakarta Sans", sans-serif;
+  --font-body: "Plus Jakarta Sans", sans-serif;
+  --topbar-bg: rgba(224, 229, 236, 0.9);
+  --orb-opacity: 0;
+}
+
+/* 10. SCRAPBOOK (Warm kraft paper, polaroid cards, dashed/tape borders, handwritten accents) */
+[data-theme="scrapbook"] {
+  --bg: #f5ebd6;
+  --surface: #fffdf7;
+  --surface-2: #f0dfc2;
+  --text: #2f2419;
+  --text-muted: #6e5946;
+  --accent: #d94f3d;
+  --accent-contrast: #ffffff;
+  --border-color: #a88d70;
+  --border-width: 2px;
+  --border-style: dashed;
+  --radius: 4px;
+  --shadow: 4px 6px 14px rgba(55, 38, 20, 0.16);
+  --font-display: "Caveat", cursive;
+  --font-body: "Architects Daughter", cursive;
+  --topbar-bg: rgba(245, 235, 214, 0.92);
+  --grain-opacity: 0.25;
+  --orb-opacity: 0.1;
+}
+[data-theme="scrapbook"] .feat-1 { transform: rotate(-1.2deg); }
+[data-theme="scrapbook"] .feat-2 { transform: rotate(1deg); }
+[data-theme="scrapbook"] .feat-3 { transform: rotate(-0.8deg); }
+[data-theme="scrapbook"] .feat-4 { transform: rotate(1.3deg); }
+[data-theme="scrapbook"] .feat-5 { transform: rotate(-1deg); }
+[data-theme="scrapbook"] .feat-6 { transform: rotate(0.9deg); }
+[data-theme="scrapbook"] .hero-visual { transform: rotate(1.5deg); }
+
+/* 11. GRASSMORPHISM (Frosted translucent Glassmorphism with lush botanical emerald/sage tint) */
+[data-theme="grassmorphism"] {
+  --bg: #0f2922;
+  --surface: rgba(255, 255, 255, 0.12);
+  --surface-2: rgba(255, 255, 255, 0.08);
+  --text: #f0fdf4;
+  --text-muted: #bbf7d0;
+  --accent: #34d399;
+  --accent-contrast: #06281e;
+  --border-color: rgba(255, 255, 255, 0.25);
+  --border-width: 1px;
+  --radius: 20px;
+  --radius-sm: 14px;
+  --shadow: 0 16px 40px rgba(0, 0, 0, 0.3);
+  --backdrop-blur: 18px;
+  --font-display: "Outfit", sans-serif;
+  --font-body: "Plus Jakarta Sans", sans-serif;
+  --topbar-bg: rgba(15, 41, 34, 0.72);
+  --orb-1-color: rgba(52, 211, 153, 0.55);
+  --orb-2-color: rgba(16, 185, 129, 0.45);
+  --orb-3-color: rgba(163, 230, 53, 0.35);
+  --orb-opacity: 0.85;
+}
+
+/* 12. CLAYMORPHISM (Puffy 3D rounded pastel clay, inner/outer soft shadows) */
+[data-theme="claymorphism"] {
+  --bg: #eaf0ff;
+  --surface: #ffffff;
+  --surface-2: #dbe4ff;
+  --text: #252b48;
+  --text-muted: #5a6385;
+  --accent: #ff6b6b;
+  --accent-contrast: #ffffff;
+  --border-color: rgba(255, 255, 255, 0.85);
+  --border-width: 2px;
+  --radius: 32px;
+  --radius-sm: 20px;
+  --shadow:
+    12px 14px 28px rgba(128, 146, 198, 0.28),
+    inset -6px -6px 14px rgba(163, 177, 219, 0.35),
+    inset 6px 6px 14px rgba(255, 255, 255, 0.9);
+  --font-display: "Outfit", sans-serif;
+  --font-body: "DM Sans", sans-serif;
+  --topbar-bg: rgba(234, 240, 255, 0.88);
+  --orb-1-color: rgba(255, 107, 107, 0.25);
+  --orb-2-color: rgba(94, 129, 244, 0.25);
+  --orb-opacity: 0.55;
+}
+
+/* 13. BENTO GRID (Apple/Linear style modular asymmetric bento boxes) */
+[data-theme="bento-grid"] {
+  --bg: #f5f5f7;
+  --surface: #ffffff;
+  --surface-2: #f0f0f5;
+  --text: #1d1d1f;
+  --text-muted: #6e6e73;
+  --accent: #0071e3;
+  --accent-contrast: #ffffff;
+  --border-color: rgba(0, 0, 0, 0.08);
+  --radius: 24px;
+  --radius-sm: 14px;
+  --shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+  --font-display: "Plus Jakarta Sans", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --topbar-bg: rgba(245, 245, 247, 0.85);
+}
+[data-theme="bento-grid"] .features-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: minmax(180px, auto);
+}
+[data-theme="bento-grid"] .feat-1 { grid-column: span 2; grid-row: span 2; background: linear-gradient(145deg, #ffffff, #e8f1ff); }
+[data-theme="bento-grid"] .feat-2 { grid-column: span 2; }
+[data-theme="bento-grid"] .feat-3 { grid-column: span 1; }
+[data-theme="bento-grid"] .feat-4 { grid-column: span 1; }
+[data-theme="bento-grid"] .feat-5 { grid-column: span 2; }
+[data-theme="bento-grid"] .feat-6 { grid-column: span 2; }
+
+/* 14. PIXEL ART (8-bit RPG console, stepped pixel shadows, Press Start 2P + VT323) */
+[data-theme="pixel-art"] {
+  --bg: #1a1c2c;
+  --surface: #29366f;
+  --surface-2: #3b5dc9;
+  --text: #f4f4f4;
+  --text-muted: #94b0c2;
+  --accent: #ffcd75;
+  --accent-contrast: #1a1c2c;
+  --border-color: #f4f4f4;
+  --border-width: 4px;
+  --radius: 0px;
+  --radius-sm: 0px;
+  --radius-pill: 0px;
+  --shadow: 6px 6px 0px #0f0f1b;
+  --shadow-hover: 8px 8px 0px #ef7d57;
+  --font-display: "Press Start 2P", monospace;
+  --font-body: "VT323", monospace;
+  --topbar-bg: #1a1c2c;
+  --grid-opacity: 0.3;
+  --grid-color: rgba(255, 255, 255, 0.08);
+  --grid-size: 16px;
+  --orb-opacity: 0;
+}
+[data-theme="pixel-art"] body,
+[data-theme="pixel-art"] p { font-size: 1.15rem; }
+[data-theme="pixel-art"] .hero-title { font-size: clamp(1.6rem, 3.3vw, 2.5rem); line-height: 1.35; }
+[data-theme="pixel-art"] .section-title { font-size: clamp(1.3rem, 2.4vw, 1.85rem); line-height: 1.35; }
+
+/* 15. CONCEPTUAL SKETCH (Blueprint/notebook paper, hand-drawn ink outlines, Architects Daughter) */
+[data-theme="conceptual-sketch"] {
+  --bg: #fcfbf7;
+  --surface: #ffffff;
+  --surface-2: #f4f1ea;
+  --text: #1d2d44;
+  --text-muted: #4a5d75;
+  --accent: #e63946;
+  --accent-contrast: #ffffff;
+  --border-color: #1d2d44;
+  --border-width: 2px;
+  --radius: 16px 4px 18px 6px;
+  --radius-sm: 10px 3px 12px 4px;
+  --shadow: 4px 4px 0 rgba(29, 45, 68, 0.18);
+  --font-display: "Architects Daughter", cursive;
+  --font-body: "Architects Daughter", cursive;
+  --grid-opacity: 0.5;
+  --grid-color: rgba(59, 130, 246, 0.14);
+  --grid-size: 28px;
+  --orb-opacity: 0;
+  --topbar-bg: rgba(252, 251, 247, 0.92);
+}
+
+/* 16. LUXURY TYPOGRAPHY (Obsidian & champagne gold, towering high-contrast serif) */
+[data-theme="luxury-typography"] {
+  --bg: #0c0b0a;
+  --surface: #161412;
+  --surface-2: #211e1a;
+  --text: #f3ece0;
+  --text-muted: #b0a492;
+  --accent: #d4af37;
+  --accent-contrast: #0c0b0a;
+  --border-color: rgba(212, 175, 55, 0.28);
+  --border-width: 1px;
+  --radius: 2px;
+  --radius-sm: 2px;
+  --shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+  --font-display: "Playfair Display", serif;
+  --font-body: "Cormorant Garamond", serif;
+  --letter-spacing-display: -0.01em;
+  --topbar-bg: rgba(12, 11, 10, 0.9);
+  --orb-1-color: rgba(212, 175, 55, 0.18);
+  --orb-opacity: 0.45;
+}
+[data-theme="luxury-typography"] .hero-layout { grid-template-columns: 1fr; text-align: center; }
+[data-theme="luxury-typography"] .hero-actions,
+[data-theme="luxury-typography"] .hero-stats { justify-content: center; }
+[data-theme="luxury-typography"] .hero-subtitle { margin-inline: auto; }
+
+/* 17. EDITORIAL DESIGN (Magazine print layout, crisp black rules, Instrument Serif + DM Sans) */
+[data-theme="editorial-design"] {
+  --bg: #f9f6f0;
+  --surface: #f9f6f0;
+  --surface-2: #efeae0;
+  --text: #141414;
+  --text-muted: #57534e;
+  --accent: #9b2226;
+  --accent-contrast: #ffffff;
+  --border-color: #141414;
+  --border-width: 1px;
+  --radius: 0px;
+  --radius-sm: 0px;
+  --shadow: none;
+  --font-display: "Instrument Serif", serif;
+  --font-body: "DM Sans", sans-serif;
+  --topbar-bg: rgba(249, 246, 240, 0.95);
+  --orb-opacity: 0;
+}
+[data-theme="editorial-design"] .hero-layout { grid-template-columns: 1.35fr 0.65fr; }
+[data-theme="editorial-design"] .features-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+[data-theme="editorial-design"] .pg-inspector { order: -1; }
+
+/* 18. Y2K AESTHETIC (Chrome silver, translucent cyan/magenta, pill buttons, Audiowide) */
+[data-theme="y2k-aesthetic"] {
+  --bg: #d9e6ff;
+  --surface: linear-gradient(180deg, #ffffff 0%, #dbe7ff 100%);
+  --surface-2: #c7d9ff;
+  --text: #141b4d;
+  --text-muted: #465390;
+  --accent: #ff2a85;
+  --accent-contrast: #ffffff;
+  --border-color: #7ea6ff;
+  --border-width: 2px;
+  --radius: 28px;
+  --radius-sm: 18px;
+  --shadow: 0 8px 24px rgba(34, 85, 221, 0.2), inset 0 2px 3px #ffffff;
+  --font-display: "Audiowide", sans-serif;
+  --font-body: "Space Grotesk", sans-serif;
+  --topbar-bg: rgba(217, 230, 255, 0.85);
+  --orb-1-color: rgba(255, 42, 133, 0.35);
+  --orb-2-color: rgba(0, 212, 255, 0.45);
+  --orb-opacity: 0.7;
+}
+
+/* 19. ETHEREAL (Dreamy alabaster & lavender mist, floating glowing cards, soft serif) */
+[data-theme="ethereal"] {
+  --bg: #f6f4ff;
+  --surface: rgba(255, 255, 255, 0.68);
+  --surface-2: rgba(237, 233, 254, 0.7);
+  --text: #2e294e;
+  --text-muted: #6c668e;
+  --accent: #8b5cf6;
+  --accent-contrast: #ffffff;
+  --border-color: rgba(167, 139, 250, 0.35);
+  --radius: 26px;
+  --shadow: 0 16px 40px rgba(139, 92, 246, 0.14);
+  --backdrop-blur: 16px;
+  --font-display: "Cormorant Garamond", serif;
+  --font-body: "Plus Jakarta Sans", sans-serif;
+  --topbar-bg: rgba(246, 244, 255, 0.75);
+  --orb-1-color: rgba(196, 181, 253, 0.65);
+  --orb-2-color: rgba(251, 207, 232, 0.55);
+  --orb-3-color: rgba(165, 243, 252, 0.55);
+  --orb-opacity: 0.9;
+}
+[data-theme="ethereal"] .hero-visual { order: -1; }
+
+/* 20. BOHEMIAN (Earthy terracotta, sage, mustard, warm sand, organic serif) */
+[data-theme="bohemian"] {
+  --bg: #f4ece1;
+  --surface: #fbf7f0;
+  --surface-2: #eadbc8;
+  --text: #3d2c20;
+  --text-muted: #755b48;
+  --accent: #c05621;
+  --accent-contrast: #fffaf0;
+  --border-color: rgba(192, 86, 33, 0.28);
+  --border-width: 1.5px;
+  --radius: 24px 6px 24px 6px;
+  --shadow: 0 10px 25px rgba(84, 53, 27, 0.08);
+  --font-display: "Playfair Display", serif;
+  --font-body: "DM Sans", sans-serif;
+  --topbar-bg: rgba(244, 236, 225, 0.9);
+  --orb-1-color: rgba(192, 86, 33, 0.2);
+  --orb-2-color: rgba(104, 132, 93, 0.2);
+  --orb-opacity: 0.55;
+}
+
+/* 21. DARK MODE UI (Sleek modern SaaS dark: deep zinc, subtle 1px hairline, indigo glow) */
+[data-theme="dark-mode-ui"] {
+  --bg: #09090b;
+  --surface: #121216;
+  --surface-2: #1c1c22;
+  --text: #f4f4f5;
+  --text-muted: #a1a1aa;
+  --accent: #6366f1;
+  --accent-contrast: #ffffff;
+  --border-color: rgba(255, 255, 255, 0.1);
+  --radius: 14px;
+  --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  --topbar-bg: rgba(9, 9, 11, 0.85);
+  --orb-1-color: rgba(99, 102, 241, 0.22);
+  --orb-2-color: rgba(14, 165, 233, 0.16);
+  --orb-opacity: 0.5;
+}
+
+/* 22. CYBERPUNK (Neon yellow & cyan on void black, angled cuts, Orbitron + Share Tech Mono) */
+[data-theme="cyberpunk"] {
+  --bg: #07080d;
+  --surface: #10121d;
+  --surface-2: #191d2e;
+  --text: #fcee09;
+  --text-muted: #00f0ff;
+  --accent: #ff003c;
+  --accent-contrast: #ffffff;
+  --border-color: #00f0ff;
+  --border-width: 2px;
+  --radius: 0px 16px 0px 16px;
+  --radius-sm: 0px 8px 0px 8px;
+  --shadow: 0 0 18px rgba(0, 240, 255, 0.25);
+  --font-display: "Orbitron", sans-serif;
+  --font-body: "Share Tech Mono", monospace;
+  --text-transform-display: uppercase;
+  --topbar-bg: rgba(7, 8, 13, 0.92);
+  --scanline-opacity: 0.28;
+  --orb-1-color: rgba(255, 0, 60, 0.35);
+  --orb-2-color: rgba(0, 240, 255, 0.3);
+  --orb-opacity: 0.65;
+}
+[data-theme="cyberpunk"] .features-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+[data-theme="cyberpunk"] .feat-1 { border-color: #fcee09; }
+
+/* 23. ANTHROMORPHIC (Human-centered organic warmth, soft pebble curves, terracotta & linen) */
+[data-theme="anthromorphic"] {
+  --bg: #f7efe8;
+  --surface: #fffaf5;
+  --surface-2: #efe1d4;
+  --text: #35231b;
+  --text-muted: #7b5d4f;
+  --accent: #d96b43;
+  --accent-contrast: #ffffff;
+  --border-color: rgba(143, 89, 64, 0.2);
+  --radius: 40px;
+  --radius-sm: 24px;
+  --shadow: 0 14px 34px rgba(133, 84, 58, 0.12);
+  --font-display: "Outfit", sans-serif;
+  --font-body: "DM Sans", sans-serif;
+  --topbar-bg: rgba(247, 239, 232, 0.9);
+  --orb-1-color: rgba(217, 107, 67, 0.25);
+  --orb-2-color: rgba(235, 169, 138, 0.3);
+  --orb-opacity: 0.6;
+}
+
+/* 24. VICTORIAN (Deep parlor burgundy, antique brass, ornate serif double borders) */
+[data-theme="victorian"] {
+  --bg: #1e1014;
+  --surface: #2a161c;
+  --surface-2: #3a1f27;
+  --text: #f3e5cc;
+  --text-muted: #d2b993;
+  --accent: #d4a359;
+  --accent-contrast: #1e1014;
+  --border-color: #a67c37;
+  --border-width: 3px;
+  --border-style: double;
+  --radius: 6px;
+  --shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+  --font-display: "Cinzel", serif;
+  --font-body: "Playfair Display", serif;
+  --topbar-bg: rgba(30, 16, 20, 0.92);
+  --orb-opacity: 0.2;
+}
+[data-theme="victorian"] .hero-layout { grid-template-columns: 1fr; text-align: center; }
+[data-theme="victorian"] .hero-actions,
+[data-theme="victorian"] .hero-stats { justify-content: center; }
+[data-theme="victorian"] .hero-subtitle { margin-inline: auto; }
+
+/* 25. CYBERCORE (Matrix acid green terminal, monospace HUD, scanlines & grid) */
+[data-theme="cybercore"] {
+  --bg: #020804;
+  --surface: #07140b;
+  --surface-2: #0c2413;
+  --text: #7dff9b;
+  --text-muted: #38b85c;
+  --accent: #00ff66;
+  --accent-contrast: #020804;
+  --border-color: rgba(0, 255, 102, 0.45);
+  --border-width: 1px;
+  --radius: 2px;
+  --radius-sm: 2px;
+  --shadow: 0 0 22px rgba(0, 255, 102, 0.18);
+  --font-display: "Share Tech Mono", monospace;
+  --font-body: "JetBrains Mono", monospace;
+  --text-transform-display: uppercase;
+  --topbar-bg: rgba(2, 8, 4, 0.94);
+  --grid-opacity: 0.45;
+  --grid-color: rgba(0, 255, 102, 0.14);
+  --scanline-opacity: 0.32;
+  --orb-1-color: rgba(0, 255, 102, 0.22);
+  --orb-opacity: 0.5;
+}
+
+/* 26. SYNTHWAVE (80s outrun sunset: deep violet, hot magenta, laser cyan, retro grid) */
+[data-theme="synthwave"] {
+  --bg: #140826;
+  --surface: rgba(35, 13, 66, 0.88);
+  --surface-2: rgba(58, 20, 105, 0.85);
+  --text: #fff0fc;
+  --text-muted: #ff9ce3;
+  --accent: #ff2e93;
+  --accent-contrast: #ffffff;
+  --border-color: #05d9e8;
+  --border-width: 2px;
+  --radius: 12px;
+  --shadow: 0 0 24px rgba(255, 46, 147, 0.35), 0 0 12px rgba(5, 217, 232, 0.25);
+  --font-display: "Audiowide", sans-serif;
+  --font-body: "Space Grotesk", sans-serif;
+  --topbar-bg: rgba(20, 8, 38, 0.9);
+  --grid-opacity: 0.55;
+  --grid-color: rgba(255, 46, 147, 0.22);
+  --grid-size: 36px;
+  --orb-1-color: rgba(255, 46, 147, 0.5);
+  --orb-2-color: rgba(5, 217, 232, 0.45);
+  --orb-opacity: 0.85;
+}
+
+/* 27. GRAFFITI (Street concrete, spray paint headings, neon lime & marker ink) */
+[data-theme="graffiti"] {
+  --bg: #26282b;
+  --surface: #33363b;
+  --surface-2: #41454c;
+  --text: #f8f9fa;
+  --text-muted: #ced4da;
+  --accent: #b8ff00;
+  --accent-contrast: #111111;
+  --border-color: #111111;
+  --border-width: 3px;
+  --radius: 8px;
+  --shadow: 6px 6px 0 #ff3b8d;
+  --font-display: "Rubik Spray Paint", cursive;
+  --font-body: "Permanent Marker", cursive;
+  --topbar-bg: rgba(38, 40, 43, 0.92);
+  --grain-opacity: 0.25;
+  --orb-1-color: rgba(184, 255, 0, 0.25);
+  --orb-2-color: rgba(255, 59, 141, 0.25);
+  --orb-opacity: 0.5;
+}
+[data-theme="graffiti"] .feat-2 { transform: rotate(-1.4deg); }
+[data-theme="graffiti"] .feat-5 { transform: rotate(1.4deg); }
+
+/* 28. GOTHIC (Cathedral obsidian, crimson velvet, UnifrakturMaguntia blackletter) */
+[data-theme="gothic"] {
+  --bg: #0b0a0e;
+  --surface: #16131c;
+  --surface-2: #221d2b;
+  --text: #e9e4ed;
+  --text-muted: #a89bb5;
+  --accent: #9e1b32;
+  --accent-contrast: #ffffff;
+  --border-color: rgba(158, 27, 50, 0.55);
+  --border-width: 2px;
+  --radius: 4px;
+  --shadow: 0 14px 36px rgba(0, 0, 0, 0.75);
+  --font-display: "UnifrakturMaguntia", serif;
+  --font-body: "Cormorant Garamond", serif;
+  --topbar-bg: rgba(11, 10, 14, 0.94);
+  --orb-1-color: rgba(158, 27, 50, 0.32);
+  --orb-opacity: 0.55;
+}
+
+/* 29. MIXED MEDIA (Collage of newspaper, halftone, bold color blocks, varied radii) */
+[data-theme="mixed-media"] {
+  --bg: #eae6df;
+  --surface: #ffffff;
+  --surface-2: #f4d35e;
+  --text: #161616;
+  --text-muted: #4a4a4a;
+  --accent: #ee6c4d;
+  --accent-contrast: #ffffff;
+  --border-color: #161616;
+  --border-width: 2px;
+  --radius: 18px 2px 18px 2px;
+  --shadow: 5px 5px 0 #3d5a80;
+  --font-display: "Syne", sans-serif;
+  --font-body: "DM Sans", sans-serif;
+  --grain-opacity: 0.22;
+  --topbar-bg: rgba(234, 230, 223, 0.92);
+}
+[data-theme="mixed-media"] .feat-1 { background: #f4d35e; border-radius: 0; }
+[data-theme="mixed-media"] .feat-2 { background: #e0fbfc; border-radius: 28px; }
+[data-theme="mixed-media"] .feat-3 { background: #ffddd2; border-style: dashed; }
+[data-theme="mixed-media"] .feat-4 { background: #dde5b6; }
+[data-theme="mixed-media"] .feat-5 { background: #cdb4db; border-radius: 0; }
+[data-theme="mixed-media"] .feat-6 { background: #ffffff; }
+
+/* 30. WABI SABI (Quiet Japanese ceramic & moss, imperfect earthiness, calm spacing) */
+[data-theme="wabi-sabi"] {
+  --bg: #ece8e1;
+  --surface: #f5f2ec;
+  --surface-2: #e2dcd2;
+  --text: #2e2c28;
+  --text-muted: #6f6a61;
+  --accent: #6b705c;
+  --accent-contrast: #f5f2ec;
+  --border-color: rgba(107, 112, 92, 0.25);
+  --border-width: 1px;
+  --radius: 18px 24px 16px 22px;
+  --shadow: 0 6px 22px rgba(46, 44, 40, 0.06);
+  --font-display: "Instrument Serif", serif;
+  --font-body: "DM Sans", sans-serif;
+  --grain-opacity: 0.16;
+  --topbar-bg: rgba(236, 232, 225, 0.92);
+  --orb-1-color: rgba(165, 165, 141, 0.25);
+  --orb-opacity: 0.4;
+}
+
+/* 31. FRUTIGER AERO (2000s glossy aqua sky, shiny specular glass, bright sky blue & lime) */
+[data-theme="frutiger-aero"] {
+  --bg: linear-gradient(160deg, #7be0ff 0%, #dff7ff 45%, #c8f7c5 100%);
+  --surface: linear-gradient(180deg, rgba(255, 255, 255, 0.88) 0%, rgba(224, 247, 250, 0.72) 100%);
+  --surface-2: rgba(255, 255, 255, 0.65);
+  --text: #0b3954;
+  --text-muted: #2c6e91;
+  --accent: #0099ff;
+  --accent-contrast: #ffffff;
+  --border-color: rgba(255, 255, 255, 0.9);
+  --border-width: 2px;
+  --radius: 22px;
+  --radius-sm: 14px;
+  --shadow: 0 12px 30px rgba(0, 120, 215, 0.2), inset 0 2px 4px rgba(255, 255, 255, 0.95);
+  --backdrop-blur: 14px;
+  --font-display: "Outfit", sans-serif;
+  --font-body: "Plus Jakarta Sans", sans-serif;
+  --topbar-bg: rgba(230, 249, 255, 0.82);
+  --orb-1-color: rgba(0, 180, 255, 0.45);
+  --orb-2-color: rgba(102, 227, 118, 0.45);
+  --orb-3-color: rgba(255, 255, 255, 0.7);
+  --orb-opacity: 0.85;
+}
