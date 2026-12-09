@@ -1,6 +1,8 @@
 # Implementation Guide
 
-> **Language:** **English** | [Bahasa Melayu (ms-MY)](IMPLEMENTATION_GUIDE.ms-MY.md) • [README (EN)](../README.md) | [README (ms-MY)](../README.ms-MY.md)
+> **Language:** **English** | [Bahasa Melayu (ms-MY)](IMPLEMENTATION_GUIDE.ms-MY.md)
+>
+> **Documentation Index:** [README (EN)](../README.md) · [README (ms-MY)](../README.ms-MY.md) · [Architecture Guide (EN)](ARCHITECTURE.md) · [Panduan Seni Bina (ms-MY)](ARCHITECTURE.ms-MY.md) · **Implementation Guide (EN)** · [Panduan Pelaksanaan (ms-MY)](IMPLEMENTATION_GUIDE.ms-MY.md)
 
 Want to bring **D-Fu's** multi-aesthetic morphing, living backgrounds, or short-film scroll choreography into your own project? This guide walks through each pattern with copy-ready recipes.
 

@@ -1,6 +1,8 @@
 # Panduan Pelaksanaan
 
-> **Bahasa:** [English](IMPLEMENTATION_GUIDE.md) | **Bahasa Melayu (ms-MY)** • [README (EN)](../README.md) | [README (ms-MY)](../README.ms-MY.md)
+> **Bahasa:** [English](IMPLEMENTATION_GUIDE.md) | **Bahasa Melayu (ms-MY)**
+>
+> **Indeks Dokumentasi:** [README (EN)](../README.md) · [README (ms-MY)](../README.ms-MY.md) · [Architecture Guide (EN)](ARCHITECTURE.md) · [Panduan Seni Bina (ms-MY)](ARCHITECTURE.ms-MY.md) · [Implementation Guide (EN)](IMPLEMENTATION_GUIDE.md) · **Panduan Pelaksanaan (ms-MY)**
 
 Ingin membawa perubahan bentuk berbilang estetika **D-Fu**, latar belakang hidup, atau koreografi skrol filem pendek ke dalam projek anda sendiri? Panduan ini menerangkan setiap corak dengan resipi kod sedia guna.
 

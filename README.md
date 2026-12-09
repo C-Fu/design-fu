@@ -8,6 +8,13 @@ Designed to deploy directly to **GitHub Pages** with zero bundlers, compilers, o
 
 ---
 
+## Documentation
+
+- **[Architecture Guide (English)](docs/ARCHITECTURE.md)** | **[Panduan Seni Bina (Bahasa Melayu)](docs/ARCHITECTURE.ms-MY.md)** — Detailed breakdown of the CSS token system, FLIP spatial morphing algorithm, living background layers, and Cinema Mode scroll engine.
+- **[Implementation Guide (English)](docs/IMPLEMENTATION_GUIDE.md)** | **[Panduan Pelaksanaan (Bahasa Melayu)](docs/IMPLEMENTATION_GUIDE.ms-MY.md)** — Step-by-step instructions and code recipes for bringing multi-aesthetic FLIP morphing, animated backgrounds, and scroll-driven storytelling into your own sites or frameworks.
+
+---
+
 ## Key Features
 
 - **31 Design Languages** — Switch seamlessly between `Minimalism`, `Maximalism`, `Swiss Design`, `Brutalism`, `Surrealism`, `Dieter Rams Braun`, `Neo-Brutalism`, `Neo-Classical`, `Neomorphism`, `Scrapbook`, `Grassmorphism`, `Claymorphism`, `Bento Grid`, `Pixel Art`, `Conceptual Sketch`, `Luxury Typography`, `Editorial Design`, `Y2K Aesthetic`, `Ethereal`, `Bohemian`, `Dark Mode UI`, `Cyberpunk`, `Anthromorphic`, `Victorian`, `Cybercore`, `Synthwave`, `Graffiti`, `Gothic`, `Mixed Media`, `Wabi Sabi`, and `Frutiger Aero`.
@@ -76,10 +83,3 @@ Then open `http://localhost:8095` in your browser.
 | **Random** (`R` key) | Jump to a random design language |
 | **Design-Fu Source** (`#btn-source`) | Open the GitHub repository (`https://github.com/C-Fu/design-fu`) |
 | **Modernize / Simplify** (`#btn-modernize`) | Morph into (or revert from) the scroll-driven short-film mode |
-
----
-
-## Documentation
-
-- **[Architecture Guide (English)](docs/ARCHITECTURE.md)** | **[Panduan Seni Bina (Bahasa Melayu)](docs/ARCHITECTURE.ms-MY.md)** — Detailed breakdown of the CSS token system, FLIP spatial morphing algorithm, living background layers, and Cinema Mode scroll engine.
-- **[Implementation Guide (English)](docs/IMPLEMENTATION_GUIDE.md)** | **[Panduan Pelaksanaan (Bahasa Melayu)](docs/IMPLEMENTATION_GUIDE.ms-MY.md)** — Step-by-step instructions and code recipes for bringing multi-aesthetic FLIP morphing, animated backgrounds, and scroll-driven storytelling into your own sites or frameworks.

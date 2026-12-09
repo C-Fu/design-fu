@@ -1,6 +1,8 @@
 # Architecture Guide
 
-> **Language:** **English** | [Bahasa Melayu (ms-MY)](ARCHITECTURE.ms-MY.md) • [README (EN)](../README.md) | [README (ms-MY)](../README.ms-MY.md)
+> **Language:** **English** | [Bahasa Melayu (ms-MY)](ARCHITECTURE.ms-MY.md)
+>
+> **Documentation Index:** [README (EN)](../README.md) · [README (ms-MY)](../README.ms-MY.md) · **Architecture Guide (EN)** · [Panduan Seni Bina (ms-MY)](ARCHITECTURE.ms-MY.md) · [Implementation Guide (EN)](IMPLEMENTATION_GUIDE.md) · [Panduan Pelaksanaan (ms-MY)](IMPLEMENTATION_GUIDE.ms-MY.md)
 
 This document explains how **D-Fu (Design-Fu by C-Fu)** achieves real-time morphing across 31 design languages, 124 coloring styles, living background animations, and the scroll-driven `Modernize` short-film mode—without any build step or external JS dependencies.
 

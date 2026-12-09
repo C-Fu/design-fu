@@ -1,6 +1,8 @@
 # Panduan Seni Bina
 
-> **Bahasa:** [English](ARCHITECTURE.md) | **Bahasa Melayu (ms-MY)** • [README (EN)](../README.md) | [README (ms-MY)](../README.ms-MY.md)
+> **Bahasa:** [English](ARCHITECTURE.md) | **Bahasa Melayu (ms-MY)**
+>
+> **Indeks Dokumentasi:** [README (EN)](../README.md) · [README (ms-MY)](../README.ms-MY.md) · [Architecture Guide (EN)](ARCHITECTURE.md) · **Panduan Seni Bina (ms-MY)** · [Implementation Guide (EN)](IMPLEMENTATION_GUIDE.md) · [Panduan Pelaksanaan (ms-MY)](IMPLEMENTATION_GUIDE.ms-MY.md)
 
 Dokumen ini menerangkan bagaimana **D-Fu (Design-Fu by C-Fu)** mencapai perubahan bentuk masa nyata merentasi 31 bahasa reka bentuk, 124 gaya pewarnaan, animasi latar belakang yang hidup, dan mod filem pendek berpandukan skrol `Modernize`—tanpa sebarang langkah binaan atau kebergantungan JavaScript luaran.
 

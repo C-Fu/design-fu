@@ -8,6 +8,13 @@ Direka untuk digunakan terus di **GitHub Pages** tanpa sebarang *bundler*, pengk
 
 ---
 
+## Dokumentasi
+
+- **[Panduan Seni Bina (Bahasa Melayu)](docs/ARCHITECTURE.ms-MY.md)** | **[Architecture Guide (English)](docs/ARCHITECTURE.md)** — Penjelasan terperinci tentang sistem token CSS, algoritma perubahan ruang FLIP, lapisan latar belakang hidup, dan enjin skrol Cinema Mode.
+- **[Panduan Pelaksanaan (Bahasa Melayu)](docs/IMPLEMENTATION_GUIDE.ms-MY.md)** | **[Implementation Guide (English)](docs/IMPLEMENTATION_GUIDE.md)** — Langkah demi langkah dan resipi kod untuk membawa perubahan FLIP berbilang estetika, latar belakang beranimasi, dan penceritaan skrol ke dalam projek anda sendiri.
+
+---
+
 ## Ciri-Ciri Utama
 
 - **31 Bahasa Reka Bentuk** — Bertukar dengan lancar antara `Minimalism`, `Maximalism`, `Swiss Design`, `Brutalism`, `Surrealism`, `Dieter Rams Braun`, `Neo-Brutalism`, `Neo-Classical`, `Neomorphism`, `Scrapbook`, `Grassmorphism`, `Claymorphism`, `Bento Grid`, `Pixel Art`, `Conceptual Sketch`, `Luxury Typography`, `Editorial Design`, `Y2K Aesthetic`, `Ethereal`, `Bohemian`, `Dark Mode UI`, `Cyberpunk`, `Anthromorphic`, `Victorian`, `Cybercore`, `Synthwave`, `Graffiti`, `Gothic`, `Mixed Media`, `Wabi Sabi`, dan `Frutiger Aero`.
@@ -78,10 +85,3 @@ Kemudian buka `http://localhost:8095` di pelayar anda.
 | **Random** (kekunci `R`) | Lompat ke bahasa reka bentuk secara rawak |
 | **Design-Fu Source** (`#btn-source`) | Buka repositori GitHub (`https://github.com/C-Fu/design-fu`) |
 | **Modernize / Simplify** (`#btn-modernize`) | Tukar ke (atau kembali daripada) mod filem pendek berpandukan skrol |
-
----
-
-## Dokumentasi
-
-- **[Panduan Seni Bina (Bahasa Melayu)](docs/ARCHITECTURE.ms-MY.md)** | **[Architecture Guide (English)](docs/ARCHITECTURE.md)** — Penjelasan terperinci tentang sistem token CSS, algoritma perubahan ruang FLIP, lapisan latar belakang hidup, dan enjin skrol Cinema Mode.
-- **[Panduan Pelaksanaan (Bahasa Melayu)](docs/IMPLEMENTATION_GUIDE.ms-MY.md)** | **[Implementation Guide (English)](docs/IMPLEMENTATION_GUIDE.md)** — Langkah demi langkah dan resipi kod untuk membawa perubahan FLIP berbilang estetika, latar belakang beranimasi, dan penceritaan skrol ke dalam projek anda sendiri.
