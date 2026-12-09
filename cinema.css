@@ -352,12 +352,17 @@ body.cinema-mode[data-cinema-transition="prism-glide"] .section.cinema-dim {
   }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 680px) {
   .morph-telemetry {
     display: flex;
-    justify-content: flex-end;
+    padding: 0.45rem 0.9rem 0.55rem;
   }
   .telemetry-left {
     display: none;
+  }
+  .telemetry-actions {
+    width: 100%;
+    justify-content: space-between;
+    margin-left: 0;
   }
 }
