@@ -323,7 +323,7 @@
   let toastTimer = null;
 
   function getPalettesForTheme(themeId) {
-    const map = window.DFU_PALETTES || {};
+    const map = window.DFU_PALETTES || window.VERSA_PALETTES || {};
     return map[themeId] || [{ id: "default", name: "Signature Palette", vars: {} }];
   }
 

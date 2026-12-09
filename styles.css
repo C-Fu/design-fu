@@ -1559,6 +1559,8 @@ body.ambient-paused .spark-bars span {
   }
   .brand {
     order: 1;
+    flex: 1 1 calc(100% - 130px);
+    min-width: 0;
     margin-right: auto;
   }
   .brand-tag {
