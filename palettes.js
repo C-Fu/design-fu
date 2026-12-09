@@ -1,8 +1,8 @@
 /* ==========================================================================
-   VERSA — 4 Curated Coloring Styles per Design Language (124 Palettes)
+   D-Fu — 4 Curated Coloring Styles per Design Language (124 Palettes)
    ========================================================================== */
 
-window.VERSA_PALETTES = {
+window.DFU_PALETTES = {
   "minimalism": [
     { id: "monochrome-slate", name: "Monochrome Slate", vars: {} },
     {

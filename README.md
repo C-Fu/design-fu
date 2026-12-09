@@ -1,6 +1,8 @@
-# VERSA — Living Design Language Studio
+# D-Fu — Living Design Language Studio
 
-A living, breathing, animated one-page landing site built with **zero-build static HTML, CSS, and vanilla JavaScript** that morphs across **31 distinct design languages** and **124 curated coloring styles** in real time—complete with spatial FLIP layout transitions, living animated backgrounds, and a scroll-driven **`Modernize`** short-film mode.
+> **Language:** **English** | [Bahasa Melayu (ms-MY)](README.ms-MY.md)
+
+**Design-Fu by C-Fu** (`D-Fu`) is a living, breathing, animated one-page landing site built with **zero-build static HTML, CSS, and vanilla JavaScript** that morphs across **31 distinct design languages** and **124 curated coloring styles** in real time—complete with spatial FLIP layout transitions, living animated backgrounds, and a scroll-driven **`Modernize`** short-film mode.
 
 Designed to deploy directly to **GitHub Pages** with zero bundlers, compilers, or runtime dependencies.
 
@@ -32,7 +34,9 @@ design-fu/
 ├── .nojekyll                  # Bypasses Jekyll processing on GitHub Pages
 └── docs/
     ├── ARCHITECTURE.md        # Deep dive into tokens, FLIP math, cinema mode & animations
-    └── IMPLEMENTATION_GUIDE.md# How to adopt these patterns in your own projects
+    ├── ARCHITECTURE.ms-MY.md  # Panduan Seni Bina (Bahasa Melayu)
+    ├── IMPLEMENTATION_GUIDE.md# How to adopt these patterns in your own projects
+    └── IMPLEMENTATION_GUIDE.ms-MY.md # Panduan Pelaksanaan (Bahasa Melayu)
 ```
 
 ---
@@ -70,11 +74,12 @@ Then open `http://localhost:8095` in your browser.
 | **Coloring Style Dropdown** (`#color-select`) | Choose from 4 curated palettes for the active design language |
 | **Prev / Next** (`←` / `→` keys) | Step backward or forward through all 31 aesthetics |
 | **Random** (`R` key) | Jump to a random design language |
+| **Design-Fu Source** (`#btn-source`) | Open the GitHub repository (`https://github.com/C-Fu/design-fu`) |
 | **Modernize / Simplify** (`#btn-modernize`) | Morph into (or revert from) the scroll-driven short-film mode |
 
 ---
 
 ## Documentation
 
-- **[Architecture Guide](docs/ARCHITECTURE.md)** — Detailed breakdown of the CSS token system, FLIP spatial morphing algorithm, living background layers, and Cinema Mode scroll engine.
-- **[Implementation Guide](docs/IMPLEMENTATION_GUIDE.md)** — Step-by-step instructions and code recipes for bringing multi-aesthetic FLIP morphing, animated backgrounds, and scroll-driven storytelling into your own sites or frameworks.
+- **[Architecture Guide (English)](docs/ARCHITECTURE.md)** | **[Panduan Seni Bina (Bahasa Melayu)](docs/ARCHITECTURE.ms-MY.md)** — Detailed breakdown of the CSS token system, FLIP spatial morphing algorithm, living background layers, and Cinema Mode scroll engine.
+- **[Implementation Guide (English)](docs/IMPLEMENTATION_GUIDE.md)** | **[Panduan Pelaksanaan (Bahasa Melayu)](docs/IMPLEMENTATION_GUIDE.ms-MY.md)** — Step-by-step instructions and code recipes for bringing multi-aesthetic FLIP morphing, animated backgrounds, and scroll-driven storytelling into your own sites or frameworks.

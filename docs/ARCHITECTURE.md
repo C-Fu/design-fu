@@ -1,6 +1,8 @@
 # Architecture Guide
 
-This document explains how **VERSA** achieves real-time morphing across 31 design languages, 124 coloring styles, living background animations, and the scroll-driven `Modernize` short-film mode—without any build step or external JS dependencies.
+> **Language:** **English** | [Bahasa Melayu (ms-MY)](ARCHITECTURE.ms-MY.md) • [README (EN)](../README.md) | [README (ms-MY)](../README.ms-MY.md)
+
+This document explains how **D-Fu (Design-Fu by C-Fu)** achieves real-time morphing across 31 design languages, 124 coloring styles, living background animations, and the scroll-driven `Modernize` short-film mode—without any build step or external JS dependencies.
 
 ---
 
@@ -23,7 +25,7 @@ All visual properties are driven by CSS Custom Properties declared on `:root` in
 
 ## 2. How Coloring Styles Override Themes (`palettes.js` + `app.js`)
 
-Each of the 31 design languages has 4 curated coloring styles in `window.VERSA_PALETTES` ([`palettes.js`](../palettes.js)):
+Each of the 31 design languages has 4 curated coloring styles in `window.DFU_PALETTES` ([`palettes.js`](../palettes.js)):
 
 1. **Index `0` (Signature Palette)** sets `vars: {}` so the base `[data-theme="..."]` CSS rules in `themes.css` apply untouched.
 2. **Indices `1–3` (Alternative Palettes)** provide targeted CSS variable overrides (e.g., `--bg`, `--surface`, `--accent`, `--border-color`, `--topbar-bg`).
@@ -33,7 +35,7 @@ Each of the 31 design languages has 4 curated coloring styles in `window.VERSA_P
 
 ## 3. Spatial FLIP Layout Morphing Engine
 
-Changing CSS variables alone only changes *style*. To make elements **physically relocate and resize** between design languages (and when toggling `Modernize` / `Simplify`), VERSA uses the **FLIP** (**F**irst, **L**ast, **I**nvert, **P**lay) technique on every element tagged with `data-flip`.
+Changing CSS variables alone only changes *style*. To make elements **physically relocate and resize** between design languages (and when toggling `Modernize` / `Simplify`), D-Fu uses the **FLIP** (**F**irst, **L**ast, **I**nvert, **P**lay) technique on every element tagged with `data-flip`.
 
 ### Step-by-Step Execution (`applyThemeWithFlip` in `app.js`)
 

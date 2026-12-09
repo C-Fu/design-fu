@@ -1,5 +1,5 @@
 /* ==========================================================================
-   VERSA — Cinema Director Engine ("Modernize" / "Simplify")
+   D-Fu — Cinema Director Engine ("Modernize" / "Simplify")
    Short-film scroll choreography, typed subtitles, parallax & multi-angle reveal
    ========================================================================== */
 

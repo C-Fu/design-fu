@@ -1,6 +1,8 @@
 # Implementation Guide
 
-Want to bring **VERSA's** multi-aesthetic morphing, living backgrounds, or short-film scroll choreography into your own project? This guide walks through each pattern with copy-ready recipes.
+> **Language:** **English** | [Bahasa Melayu (ms-MY)](IMPLEMENTATION_GUIDE.ms-MY.md) • [README (EN)](../README.md) | [README (ms-MY)](../README.ms-MY.md)
+
+Want to bring **D-Fu's** multi-aesthetic morphing, living backgrounds, or short-film scroll choreography into your own project? This guide walks through each pattern with copy-ready recipes.
 
 ---
 
@@ -116,7 +118,7 @@ Ensure your main content wrapper has `position: relative; z-index: 1;` so it sit
 
 ---
 
-## 3. Adding a New Design Language & Coloring Styles to VERSA
+## 3. Adding a New Design Language & Coloring Styles to D-Fu
 
 To add a 32nd design language to this repository:
 
@@ -140,7 +142,7 @@ To add a 32nd design language to this repository:
    [data-theme="art-deco"] .hero-visual { order: -1; }
    ```
 2. **Add 4 Coloring Styles in [`palettes.js`](../palettes.js)**:
-   Add an `"art-deco"` key to `window.VERSA_PALETTES` with 4 objects (the first with `vars: {}` as the signature palette, and 3 alternatives).
+   Add an `"art-deco"` key to `window.DFU_PALETTES` with 4 objects (the first with `vars: {}` as the signature palette, and 3 alternatives).
 3. **Register the Theme in [`app.js`](../app.js)**:
    Append the metadata object (`id`, `name`, `font`, `layout`, `effect`, `palette`, `desc`) to the `THEMES` array.
 4. **Add a Cinema Profile in [`cinema.js`](../cinema.js)**:
@@ -150,7 +152,7 @@ To add a 32nd design language to this repository:
 
 ## 4. Implementing Scroll-Driven 3D Multi-Angle Reveals
 
-To create the multi-angle reveal used on VERSA's `#pricing` section:
+To create the multi-angle reveal used on D-Fu's `#pricing` section:
 
 1. Give the parent grid `perspective: 1400px; transform-style: preserve-3d;`.
 2. Drive `--pricing-ry`, `--pricing-rx`, and `--pricing-scale` from scroll progress `p` (`0..1`) inside a `requestAnimationFrame`-throttled scroll listener:

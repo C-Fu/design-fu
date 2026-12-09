@@ -1,5 +1,5 @@
 /* ==========================================================================
-   VERSA — Cinematic Short-Film Mode ("Modernize" / "Simplify")
+   D-Fu — Cinematic Short-Film Mode ("Modernize" / "Simplify")
    ========================================================================== */
 
 /* Telemetry bar layout with Modernize button aligned under Random */
@@ -12,6 +12,13 @@
   align-items: center;
   gap: 0.65rem;
   flex-wrap: wrap;
+}
+
+.telemetry-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-left: auto;
 }
 
 .btn-modernize {
@@ -28,8 +35,8 @@
   font-size: 0.76rem;
   font-weight: 700;
   letter-spacing: 0.02em;
+  text-decoration: none;
   cursor: pointer;
-  margin-left: auto;
   transition:
     background-color 0.3s ease,
     color 0.3s ease,

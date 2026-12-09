@@ -1,5 +1,5 @@
 /* ==========================================================================
-   VERSA — FLIP Morphing Engine, 31 Design Languages & Interactive Controls
+   D-Fu — FLIP Morphing Engine, 31 Design Languages & Interactive Controls
    ========================================================================== */
 
 (() => {
@@ -323,7 +323,7 @@
   let toastTimer = null;
 
   function getPalettesForTheme(themeId) {
-    const map = window.VERSA_PALETTES || {};
+    const map = window.DFU_PALETTES || {};
     return map[themeId] || [{ id: "default", name: "Signature Palette", vars: {} }];
   }
 
