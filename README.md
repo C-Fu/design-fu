@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="DFu_animated.gif" alt="D-Fu Animated Logo" width="220" />
+</p>
+
 # D-Fu — Living Design Language Studio
 
 > **Language:** **English** | [Bahasa Melayu (ms-MY)](README.ms-MY.md)

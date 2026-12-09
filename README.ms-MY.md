@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="DFu_animated.gif" alt="Logo Beranimasi D-Fu" width="220" />
+</p>
+
 # D-Fu — Studio Bahasa Reka Bentuk Hidup
 
 > **Bahasa:** [English](README.md) | **Bahasa Melayu (ms-MY)**

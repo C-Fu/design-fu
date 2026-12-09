@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    
+    <linearGradient id="d-top" x1="0%" y1="0%" x2="100%" y2="40%">
+      <stop offset="0%" stop-color="#00F5FF" />
+      <stop offset="55%" stop-color="#3B82F6" />
+      <stop offset="100%" stop-color="#7C3AED" />
+    </linearGradient>
+    <linearGradient id="d-left" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#6D28D9" />
+      <stop offset="50%" stop-color="#D946EF" />
+      <stop offset="100%" stop-color="#FF007A" />
+    </linearGradient>
+
+    
+    <linearGradient id="f-crest" x1="0%" y1="30%" x2="100%" y2="10%">
+      <stop offset="0%" stop-color="#B8FF00" />
+      <stop offset="45%" stop-color="#E6FF00" />
+      <stop offset="100%" stop-color="#FF007A" />
+    </linearGradient>
+    <linearGradient id="f-body" x1="15%" y1="85%" x2="85%" y2="15%">
+      <stop offset="0%" stop-color="#7C3AED" />
+      <stop offset="45%" stop-color="#00E5FF" />
+      <stop offset="100%" stop-color="#FF007A" />
+    </linearGradient>
+    <linearGradient id="f-mid" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#4F46E5" />
+      <stop offset="50%" stop-color="#EC4899" />
+      <stop offset="100%" stop-color="#FF006E" />
+    </linearGradient>
+
+    
+    <linearGradient id="u-inner" x1="10%" y1="20%" x2="90%" y2="80%">
+      <stop offset="0%" stop-color="#00F5FF" />
+      <stop offset="55%" stop-color="#34D399" />
+      <stop offset="100%" stop-color="#CCFF00" />
+    </linearGradient>
+    <linearGradient id="u-outer" x1="0%" y1="40%" x2="100%" y2="70%">
+      <stop offset="0%" stop-color="#6366F1" />
+      <stop offset="50%" stop-color="#A855F7" />
+      <stop offset="100%" stop-color="#FF007A" />
+    </linearGradient>
+  </defs>
+
+  
+  <g id="letter-d">
+    
+    <path d="M128 128 H172 V244 C172 266 164 282 152 294 C136 276 128 252 128 222 Z" fill="url(#d-left)" />
+    
+    <path d="M128 128 H242 C282 128 308 152 320 182 H274 C262 166 244 162 218 162 H168 C144 162 128 148 128 128 Z" fill="url(#d-top)" />
+    
+    <path d="M218 128 C256 128 282 152 292 182 H274 C262 166 244 162 218 162 Z" fill="#5B21B6" opacity="0.45" />
+  </g>
+
+  
+  <g id="letter-f">
+    
+    <path d="M128 384 C156 322 182 264 202 224 C214 204 232 198 258 198 H368 C358 224 338 236 306 236 H244 L222 272 H310 C300 298 282 312 252 312 H202 L182 352 C170 374 152 384 128 384 Z" fill="url(#f-body)" />
+    
+    <path d="M222 272 H310 C300 298 282 312 252 312 H202 Z" fill="url(#f-mid)" />
+    
+    <path d="M174 282 C186 254 196 234 202 224 C214 204 232 198 258 198 H368 C358 224 338 236 306 236 H248 C222 236 196 252 174 282 Z" fill="url(#f-crest)" />
+  </g>
+
+  
+  <g id="letter-u">
+    
+    <path d="M248 328 H288 C294 348 310 356 328 352 C348 346 360 326 360 298 V254 L384 230 V302 C384 352 354 384 312 384 C274 384 252 360 248 328 Z" fill="url(#u-outer)" />
+    
+    <path d="M248 328 H288 C294 344 308 350 324 346 C340 342 350 324 350 298 V264 L384 230 V296 C384 336 358 362 322 362 C286 362 258 348 248 328 Z" fill="url(#u-inner)" />
+  </g>
+</svg>
