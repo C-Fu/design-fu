@@ -1557,11 +1557,23 @@ body.ambient-paused .spark-bars span {
     padding: 0.6rem 0.9rem;
     gap: 0.5rem 0.35rem;
   }
+  .topbar-inner::after {
+    content: "";
+    order: 4;
+    flex: 0 0 100%;
+    height: 0;
+    margin-top: -0.5rem;
+  }
   .brand {
     order: 1;
-    flex: 1 1 calc(100% - 130px);
+    flex: 1 1 0;
     min-width: 0;
     margin-right: auto;
+  }
+  .brand-name {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   .brand-tag {
     display: none;
@@ -1573,12 +1585,13 @@ body.ambient-paused .spark-bars span {
     display: none;
   }
   .ctrl-btn {
-    padding: 0 0.6rem;
-    height: 34px;
+    padding: 0 0.45rem;
+    height: 32px;
+    flex: 0 0 auto;
   }
   #btn-prev { order: 2; }
   #btn-next { order: 3; }
-  #btn-random { order: 4; }
+  #btn-random { order: 3; }
   .dropdown-wrap,
   .dropdown-wrap-color {
     order: 5;
