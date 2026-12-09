@@ -439,6 +439,20 @@ body.ambient-paused .spark-bars span {
   outline: none;
 }
 
+.theme-select option,
+.color-select option,
+.ui-input option {
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+[data-theme="frutiger-aero"] .theme-select option,
+[data-theme="frutiger-aero"] .color-select option,
+[data-theme="frutiger-aero"] .ui-input option {
+  background-color: #e0f7fa;
+  color: #0b3954;
+}
+
 .select-chevron {
   position: absolute;
   right: 0.6rem;
